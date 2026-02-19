@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* --- LIGHT MODE VARIABLES --- */
+    --background: 255 255 255;
+    --foreground: 15 23 42;
+    
+    --card: 255 255 255;
+    --card-foreground: 15 23 42;
+ 
+    --popover: 255 255 255;
+    --popover-foreground: 15 23 42;
+ 
+    --primary: 15 23 42;
+    --primary-foreground: 248 250 252;
+ 
+    --secondary: 241 245 249;
+    --secondary-foreground: 15 23 42;
+ 
+    --muted: 241 245 249;
+    --muted-foreground: 100 116 139;
+ 
+    --accent: 241 245 249;
+    --accent-foreground: 15 23 42;
+ 
+    --destructive: 239 68 68;
+    --destructive-foreground: 248 250 252;
+
+    --border: 226 232 240;
+    --input: 226 232 240;
+    --ring: 15 23 42;
+    
+    --radius: 0.75rem;
+  }
+ 
+  .dark {
+    /* --- DARK MODE VARIABLES --- */
+    --background: 5 5 5;
+    --foreground: 255 255 255;
+ 
+    --card: 10 10 14;
+    --card-foreground: 255 255 255;
+ 
+    --popover: 10 10 14;
+    --popover-foreground: 255 255 255;
+ 
+    --primary: 255 255 255;
+    --primary-foreground: 5 5 5;
+ 
+    --secondary: 26 26 36;
+    --secondary-foreground: 255 255 255;
+ 
+    --muted: 26 26 36;
+    --muted-foreground: 161 161 179;
+ 
+    --accent: 26 26 36;
+    --accent-foreground: 255 255 255;
+ 
+    --destructive: 127 29 29;
+    --destructive-foreground: 255 255 255;
+ 
+    --border: 42 42 53;
+    --input: 42 42 53;
+    --ring: 216 180 254;
+  }
+}
+
+@layer base {
+  * {
+    /* FIXED: Use standard CSS instead of @apply to avoid config errors */
+    border-color: rgb(var(--border));
+    border-style: solid;
+    border-width: 0;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* --- UTILITIES --- */
+@layer utilities {
+  .glass-panel {
+    @apply bg-white/50 dark:bg-[#111118]/80 backdrop-blur-xl border border-slate-200 dark:border-[#2A2A35];
+  }
+  
+  .glass-panel-hover {
+    @apply transition-all duration-300 hover:border-sky-500 dark:hover:border-[#7C4DFF] hover:shadow-lg;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 10px rgba(124, 77, 255, 0.5);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
